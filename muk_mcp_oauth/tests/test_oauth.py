@@ -56,12 +56,8 @@ class TestMcpOAuth(HttpCase):
         self.assertEqual(response.status_code, 201)
         return response.json()["client_id"]
 
-    def _authorize(self, client_id, challenge, decision="allow"):
-        """Log in, show the consent page and submit the decision.
-
-        Returns the redirect response of the submitted decision.
-        """
-        self.authenticate("mcp_oauth_user", PASSWORD)
+    @staticmethod
+    def _consent_url(client_id, challenge):
         query = urlencode(
             {
                 "client_id": client_id,
@@ -72,7 +68,15 @@ class TestMcpOAuth(HttpCase):
                 "code_challenge_method": "S256",
             }
         )
-        consent = self.url_open(f"/mcp/oauth/authorize?{query}")
+        return f"/mcp/oauth/authorize?{query}"
+
+    def _authorize(self, client_id, challenge, decision="allow"):
+        """Log in, show the consent page and submit the decision.
+
+        Returns the redirect response of the submitted decision.
+        """
+        self.authenticate("mcp_oauth_user", PASSWORD)
+        consent = self.url_open(self._consent_url(client_id, challenge))
         self.assertEqual(consent.status_code, 200)
         hidden = dict(
             re.findall(
@@ -190,6 +194,22 @@ class TestMcpOAuth(HttpCase):
         query = parse_qs(urlsplit(redirect.headers["Location"]).query)
         self.assertEqual(query["error"], ["access_denied"])
         self.assertNotIn("code", query)
+
+    def test_consent_form_is_not_a_login_form(self):
+        # web's login widget disables the first submit button of any
+        # oe_login_form while it submits, and browsers then drop that button's
+        # value: Allow would arrive as a Deny. The consent form must not carry
+        # that class. Posting decision=allow directly (as _authorize does) never
+        # runs that script, so this check is what guards the browser path.
+        client_id = self._register()
+        _verifier, challenge = self._pkce()
+        self.authenticate("mcp_oauth_user", PASSWORD)
+        consent = self.url_open(self._consent_url(client_id, challenge))
+        self.assertEqual(consent.status_code, 200)
+        form = re.search(r'<form[^>]*action="/mcp/oauth/authorize"[^>]*>', consent.text)
+        self.assertIsNotNone(form)
+        self.assertNotIn("oe_login_form", form.group(0))
+        self.assertRegex(consent.text, r'name="decision"\s+value="allow"')
 
     def test_unknown_client_never_redirects(self):
         self.authenticate("mcp_oauth_user", PASSWORD)
