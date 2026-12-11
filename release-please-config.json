@@ -66,6 +66,16 @@
     }
   ],
   "packages": {
+    "millrun_mcp_oauth": {
+      "component": "millrun_mcp_oauth-18.0",
+      "exclude-paths": [
+        "millrun_mcp_oauth/tests",
+        "millrun_mcp_oauth/readme",
+        "millrun_mcp_oauth/i18n",
+        "millrun_mcp_oauth/i18n_extra",
+        "millrun_mcp_oauth/static/description"
+      ]
+    },
     "muk_ai_cloudflare_gateway": {
       "component": "muk_ai_cloudflare_gateway-18.0",
       "exclude-paths": [

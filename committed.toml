@@ -21,6 +21,7 @@ allowed_scopes = [
   "deps",
   "docs",
   "main",
+  "millrun_mcp_oauth",
   "muk_ai_cloudflare_gateway",
   "release",
   "tests",
