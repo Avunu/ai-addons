@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Copyright 2026 Avunu LLC (avu.nu)
+    License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
+-->
+<odoo>
+    <template id="consent" name="Allow an MCP client">
+        <t t-call="web.login_layout">
+            <form class="oe_login_form" method="post" action="/mcp/oauth/authorize">
+                <h2>Allow access to Odoo?</h2>
+                <p>
+                    <strong t-esc="client_name" /> wants to use the Odoo tools as
+                    <strong t-esc="user_name" />.
+                </p>
+                <p class="text-muted">
+                    After you allow it, you are sent back to
+                    <span t-esc="redirect_host" />.
+                </p>
+                <input type="hidden" name="csrf_token" t-att-value="csrf_token" />
+                <t t-foreach="params.items()" t-as="item">
+                    <input type="hidden" t-att-name="item[0]" t-att-value="item[1]" />
+                </t>
+                <div class="d-flex gap-2">
+                    <button
+                        type="submit"
+                        name="decision"
+                        value="allow"
+                        class="btn btn-primary"
+                    >Allow</button>
+                    <button
+                        type="submit"
+                        name="decision"
+                        value="deny"
+                        class="btn btn-secondary"
+                    >Deny</button>
+                </div>
+            </form>
+        </t>
+    </template>
+</odoo>
