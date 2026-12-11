@@ -6,7 +6,14 @@
 <odoo>
     <template id="consent" name="Allow an MCP client">
         <t t-call="web.login_layout">
-            <form class="oe_login_form" method="post" action="/mcp/oauth/authorize">
+            <!-- Not oe_login_form: web's login widget disables the first submit
+                 button of that class while the form submits. Browsers then drop
+                 the button's value, so Allow would reach the server as a Deny. -->
+            <form
+                class="o_mcp_consent_form"
+                method="post"
+                action="/mcp/oauth/authorize"
+            >
                 <h2>Allow access to Odoo?</h2>
                 <p>
                     <strong t-esc="client_name" /> wants to use the Odoo tools as
