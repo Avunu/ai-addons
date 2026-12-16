@@ -44,6 +44,37 @@ hand-typed.
   - Otherwise (no Gateway ID, or a gateway with no such restriction), every model in the
     account's public catalog is fetched.
 
+## Web search through Cloudflare
+
+Cloudflare's [Web Search API](https://developers.cloudflare.com/web-search/) (open beta)
+is offered as three **Web Search Backends** in MuK AI's settings, one per search
+provider Cloudflare runs it on: _Cloudflare Web Search (Ceramic)_, _(Exa)_ and
+_(Linkup)_ (`providers/web_search.py`). An agent whose **Web Search** is _Automatic_ or
+_Search Backend_ then searches through it on every AI provider, this one included, which
+has no built-in search of its own. Each search is billed to the account's AI Gateway
+credits at the provider's list price and shows in the gateway's logs: at launch $0.25
+per 1,000 searches on Ceramic, $5 on Linkup and $7 on Exa.
+
+- **Web Search API Key**: a Cloudflare API token with _Account > Workers AI > Read_ and
+  _Account > AI Gateway > Read_.
+- **Web Search URL**: the Cloudflare account id, optionally followed by `/<gateway id>`;
+  without one, searches go through the account's `default` gateway. Anything else is
+  refused, and the request only ever goes to `api.cloudflare.com`.
+
+The API filters neither by site nor by date: a site goes into the query as `site:`, and
+a freshness window is left out.
+
+## Models from other providers
+
+The chat endpoint this provider calls also serves other vendors' models (Anthropic,
+OpenAI, Google and others), billed to AI Gateway credits through
+[Unified Billing](https://developers.cloudflare.com/ai-gateway/features/unified-billing/)
+under ids such as `anthropic/claude-sonnet-4.5` or `openai/gpt-5-mini`. **Fetch Models**
+lists only Workers AI's own catalog, so add such a model by hand under the provider,
+with its id as the model name and its pricing. Cloudflare does not document tool calling
+for those models on this endpoint; start a chat with the model and have it read a record
+before you give it to an agent that depends on tools.
+
 ## What it does not do
 
 Cloudflare's model search API doesn't return pricing, so every fetched model comes in
