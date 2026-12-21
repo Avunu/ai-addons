@@ -253,11 +253,11 @@
     "muk-it-odoo-modules": {
       "flake": false,
       "locked": {
-        "lastModified": 1796405781,
-        "narHash": "sha256-Pb5G15RzFe+w9jlKIqTfJ52TZ8g6ggJGGvTdzYOV9pw=",
+        "lastModified": 1796776549,
+        "narHash": "sha256-vTNuRtot1Nos2eGtj38uJW1UHkhrGEl2lijq2OzJiJI=",
         "owner": "muk-it",
         "repo": "odoo-modules",
-        "rev": "fa9edb91b9b3b55cc8c7148b7ca8b1d730142c65",
+        "rev": "591f8ce8e9d44e1dc2c46b0c760047021229251a",
         "type": "github"
       },
       "original": {
