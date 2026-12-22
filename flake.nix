@@ -10,11 +10,11 @@
     # `nix flake update` moves them; follow it with `odoo project relock`.
     # Generated from the addons' `depends`: keep it in step with them.
     ocb = {
-      url = "github:OCA/OCB/18.0";
+      url = "github:OCA/OCB/19.0";
       flake = false;
     };
     muk-it-odoo-modules = {
-      url = "github:muk-it/odoo-modules/18.0";
+      url = "github:muk-it/odoo-modules/19.0";
       flake = false;
     };
     # >>> odoo-nix: inputs (managed) >>>

@@ -739,15 +739,6 @@ wheels = [
 ]
 
 [[package]]
-name = "decorator"
-version = "5.3.1"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/60/8b/32f9823da46cde7df2087faa08cd98d01b908f8dcab982cdba9c84e85355/decorator-5.3.1.tar.gz", hash = "sha256:4cbcdd55a6efadb9dbea26b858f4fb3264567b52d69ca0d25b721b553f60ea82", size = 58084, upload-time = "2026-05-18T06:03:28.057Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/05/7f/798705f5296a58ca505d600456748d1be48078eac8a7050d8a98bc9edb89/decorator-5.3.1-py3-none-any.whl", hash = "sha256:f47fe6fdbd2edd623ecfe36875d37aba411624e2670dd395dddae1358689bb3c", size = 10365, upload-time = "2026-05-18T06:03:26.517Z" },
-]
-
-[[package]]
 name = "docopt"
 version = "0.6.2"
 source = { registry = "https://pypi.org/simple" }
@@ -1213,6 +1204,18 @@ wheels = [
 ]
 
 [[package]]
+name = "lxml-html-clean"
+version = "0.4.8"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "lxml" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/1d/e9/dfbde11a3a203c7be9a1855352c40a92a6c461a93d70d889655d1bd11515/lxml_html_clean-0.4.8.tar.gz", hash = "sha256:41beec884c09cf87f7c9efbe9ab96e6a5d2155fab02d48ddc5f10624350209a1", size = 41007, upload-time = "2026-12-17T12:28:10.876Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/26/e6/640d5286c7b76a9d6113d7c2238f853ae61ecbaf854541efdbeb83bece97/lxml_html_clean-0.4.8-py3-none-any.whl", hash = "sha256:1da9b4143b43ea3a9265137ab407693c31acef40091d815882d3a73504a83e7d", size = 20548, upload-time = "2026-12-17T12:28:09.74Z" },
+]
+
+[[package]]
 name = "markupsafe"
 version = "3.0.4"
 source = { registry = "https://pypi.org/simple" }
@@ -1607,7 +1610,7 @@ wheels = [
 
 [[package]]
 name = "odoo"
-version = "18.0"
+version = "19.0"
 source = { directory = "../.odoo-nix/odoo" }
 dependencies = [
     { name = "asn1crypto" },
@@ -1615,7 +1618,6 @@ dependencies = [
     { name = "cbor2" },
     { name = "chardet" },
     { name = "cryptography" },
-    { name = "decorator" },
     { name = "docutils" },
     { name = "geoip2" },
     { name = "gevent" },
@@ -1624,6 +1626,7 @@ dependencies = [
     { name = "jinja2" },
     { name = "libsass" },
     { name = "lxml" },
+    { name = "lxml-html-clean" },
     { name = "markupsafe" },
     { name = "num2words" },
     { name = "ofxparse" },
@@ -1660,7 +1663,6 @@ requires-dist = [
     { name = "cbor2" },
     { name = "chardet" },
     { name = "cryptography" },
-    { name = "decorator" },
     { name = "docutils" },
     { name = "geoip2" },
     { name = "gevent" },
@@ -1669,6 +1671,7 @@ requires-dist = [
     { name = "jinja2" },
     { name = "libsass" },
     { name = "lxml" },
+    { name = "lxml-html-clean" },
     { name = "markupsafe" },
     { name = "num2words" },
     { name = "ofxparse" },
