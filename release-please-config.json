@@ -7,7 +7,7 @@
   "separate-pull-requests": false,
   "pull-request-title-pattern": "chore(release): release ${branch}",
   "group-pull-request-title-pattern": "chore(release): release ${branch}",
-  "pull-request-header": "Merging this releases the addons below on 18.0: release-please tags each `<addon>-18.0.x.y.z` and publishes its GitHub release, which carries the addon's zip and wheel.",
+  "pull-request-header": "Merging this releases the addons below on 19.0: release-please tags each `<addon>-19.0.x.y.z` and publishes its GitHub release, which carries the addon's zip and wheel.",
   "changelog-sections": [
     {
       "type": "feat",
@@ -66,14 +66,14 @@
     }
   ],
   "packages": {
-    "muk_ai_cloudflare_gateway": {
-      "component": "muk_ai_cloudflare_gateway-18.0",
+    "muk_mcp_oauth": {
+      "component": "muk_mcp_oauth-19.0",
       "exclude-paths": [
-        "muk_ai_cloudflare_gateway/tests",
-        "muk_ai_cloudflare_gateway/readme",
-        "muk_ai_cloudflare_gateway/i18n",
-        "muk_ai_cloudflare_gateway/i18n_extra",
-        "muk_ai_cloudflare_gateway/static/description"
+        "muk_mcp_oauth/tests",
+        "muk_mcp_oauth/readme",
+        "muk_mcp_oauth/i18n",
+        "muk_mcp_oauth/i18n_extra",
+        "muk_mcp_oauth/static/description"
       ]
     }
   }

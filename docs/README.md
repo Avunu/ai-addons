@@ -1,46 +1,42 @@
 ---
 title: "Avunu AI addons"
-description:
-  "Cloudflare Workers AI as a provider for MuK AI, optionally routed through a named
-  Cloudflare AI Gateway for usage tracking."
+description: "Addons for MuK's AI and MCP modules on Odoo 19.0."
 ---
 
-Cloudflare Workers AI as a provider for MuK AI, optionally routed through a named
-Cloudflare AI Gateway for usage tracking. It is an Odoo 18.0 module built and maintained
-by [Avunu LLC](https://avunu.net) for our own client work and published for anyone to
-use. The repository sits alongside [OCA/ai](https://github.com/OCA/ai), but its module
-builds on MuK AI (`muk_ai`, from the third-party
-[muk-it/odoo-modules](https://github.com/muk-it/odoo-modules)) rather than on an OCA
-module.
+Addons for [MuK's](https://github.com/muk-it/odoo-modules) AI and MCP modules. This
+branch holds the Odoo 19.0 modules, built and maintained by
+[Avunu LLC](https://avunu.net) for our own client work and published for anyone to use.
+The repository sits alongside [OCA/ai](https://github.com/OCA/ai), but its modules build
+on MuK's rather than on an OCA module.
 
 ## Modules
 
-| Module                                                      | What it does                                                                                                                | Licence           |
-| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------- |
-| [`muk_ai_cloudflare_gateway`](muk_ai_cloudflare_gateway.md) | Adds Cloudflare Workers AI as a MuK AI provider, optionally routed through a named Cloudflare AI Gateway for usage tracking | AGPL-3.0-or-later |
+| Module                              | What it does                                                                                                  | Licence           |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------- |
+| [`muk_mcp_oauth`](muk_mcp_oauth.md) | OAuth 2.1 authorization for the MuK MCP endpoint, so clients that require standard OAuth (Gemini) can connect | AGPL-3.0-or-later |
 
-Each module's README explains why it exists and how it works.
+Each module's README explains why it exists and how it works. The other modules of the
+`18.0` branch (`muk_ai_automation_unattended` and `muk_ai_cloudflare_gateway`) are not
+ported to 19.0.
 
 ## Branches
 
-`develop` is the default branch and the one pull requests go to. Its code targets Odoo
-18.0, the series named in `.odoo-series`. `18.0` follows `develop` automatically (a
-workflow fast-forwards it after every push) and is the branch to install or pin. When a
-newer Odoo series is maintained, it gets its own branch (`19.0`, …) and changes flow up
-to it from `develop`.
+Each Odoo series has its own branch, and pull requests go to the series they are for:
+`19.0` for these modules, `18.0` for the Odoo 18.0 ones. A release is a tag,
+`<module>-19.0.x.y.z`, with the module's zip and wheel attached to its GitHub release.
 
 ## Install
 
-Requires Odoo 18.0 and a PostgreSQL database. Installing a module pulls in the modules
+Requires Odoo 19.0 and a PostgreSQL database. Installing a module pulls in the modules
 it depends on (see below), and those must be on your `addons_path` first.
 
-With a plain Odoo checkout, clone this repository on its `18.0` branch and add it to the
+With a plain Odoo checkout, clone this repository on its `19.0` branch and add it to the
 addons path:
 
 ```sh
-git clone --branch 18.0 https://github.com/Avunu/ai-addons.git
+git clone --branch 19.0 https://github.com/Avunu/ai-addons.git
 odoo-bin --addons-path=odoo/addons,/path/to/ai-addons,<your other addons paths> \
-  -d <database> -i muk_ai_cloudflare_gateway --stop-after-init
+  -d <database> -i muk_mcp_oauth --stop-after-init
 ```
 
 With [odoo-nix](https://github.com/Avunu/odoo-nix), add the repository from the dev
@@ -49,24 +45,22 @@ and the addons path is regenerated from the folders present (run `direnv reload`
 afterwards):
 
 ```sh
-odoo module add Avunu/ai-addons 18.0
+odoo module add Avunu/ai-addons 19.0
 ```
 
-`muk_ai` is not an OCA module, so add its repository the same way:
-`odoo module add muk-it/odoo-modules 18.0`.
+`muk_mcp` is not an OCA module, so add its repository the same way:
+`odoo module add muk-it/odoo-modules 19.0`.
 
 ## Dependencies
 
-Each module's `__manifest__.py` is the source of truth. `muk_ai_cloudflare_gateway`
-lists no Odoo core module directly; it depends on the following. The repository listed
-is the 18.0 branch; clone it, along with whatever its modules need in turn (their own
-manifests list it).
+Each module's `__manifest__.py` is the source of truth. The repository listed is the
+19.0 branch.
 
-| Module                      | Needs from OCA or others                                                          | Python packages |
-| --------------------------- | --------------------------------------------------------------------------------- | --------------- |
-| `muk_ai_cloudflare_gateway` | `muk_ai` ([muk-it/odoo-modules](https://github.com/muk-it/odoo-modules), not OCA) | none            |
+| Module          | Needs from OCA or others                                                           | Python packages |
+| --------------- | ---------------------------------------------------------------------------------- | --------------- |
+| `muk_mcp_oauth` | `muk_mcp` ([muk-it/odoo-modules](https://github.com/muk-it/odoo-modules), not OCA) | none            |
 
-`muk_ai` in turn needs `muk_mcp` and `muk_web_utils`, from the same repository.
+`muk_mcp` in turn needs `muk_web_utils`, from the same repository.
 
 ## Development
 
@@ -76,11 +70,11 @@ these modules depend on are flake inputs pinned in `flake.lock`, and the Python
 environment is locked in `nix/`. You need Nix with flakes, and optionally direnv.
 
 ```sh
-git clone https://github.com/Avunu/ai-addons.git && cd ai-addons
+git clone --branch 19.0 https://github.com/Avunu/ai-addons.git && cd ai-addons
 direnv allow                  # or: nix develop --no-pure-eval
 devenv up                     # PostgreSQL, Odoo and Mailpit
 odoo db provision             # a database with every module here installed
-odoo test muk_ai_cloudflare_gateway
+odoo test muk_mcp_oauth
 ```
 
 After `nix flake update`, or when a module gains a `depends` or a Python requirement,
@@ -95,21 +89,18 @@ Odoo runs a module's tests when you install or update it with `--test-enable`. S
 module's tests with a `--test-tags` filter and use a throwaway database:
 
 ```sh
-odoo-bin -c odoo.conf -d <testdb> -i muk_ai_cloudflare_gateway \
-  --test-enable --test-tags /muk_ai_cloudflare_gateway --stop-after-init
+odoo-bin -c odoo.conf -d <testdb> -i muk_mcp_oauth \
+  --test-enable --test-tags /muk_mcp_oauth --stop-after-init
 ```
 
-`muk_ai_cloudflare_gateway` has automated tests. Its README has no further notes on
-running them.
+`odoo-nix gate test` runs every module's tests, as CI does.
 
 ## Licence
 
 Every module is licensed under the
-[GNU Affero General Public License v3.0 or later](https://github.com/Avunu/ai-addons/blob/18.0/LICENSE),
+[GNU Affero General Public License v3.0 or later](https://github.com/Avunu/ai-addons/blob/19.0/LICENSE),
 as its `__manifest__.py` also states (`AGPL-3`, Odoo's identifier for version 3).
 
 ## Provenance
 
-`muk_ai_cloudflare_gateway` moved here, with its history, from
-[Avunu/avunu-odoo-addons](https://github.com/Avunu/avunu-odoo-addons) in November 2026,
-when Avunu split that repository into one repository per OCA area.
+`muk_mcp_oauth` was written for 18.0 in this repository and ported to 19.0.

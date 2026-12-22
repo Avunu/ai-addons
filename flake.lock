@@ -253,16 +253,16 @@
     "muk-it-odoo-modules": {
       "flake": false,
       "locked": {
-        "lastModified": 1796000146,
-        "narHash": "sha256-TjS5FQTAA/zKwyFgiW2XNfDAr5JIq03FXukxt8TpBb8=",
+        "lastModified": 1797860062,
+        "narHash": "sha256-7Zcl3mD/gsPvTj6XP/oacgyQEXI04mE5VHLQXQunbeI=",
         "owner": "muk-it",
         "repo": "odoo-modules",
-        "rev": "c8689492b4dd2a6d4628381e1b51b4c2fc4e53d0",
+        "rev": "7278b396a3172da866dd120ed2fbfa2e00188b9b",
         "type": "github"
       },
       "original": {
         "owner": "muk-it",
-        "ref": "18.0",
+        "ref": "19.0",
         "repo": "odoo-modules",
         "type": "github"
       }
@@ -437,11 +437,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1793726008,
-        "narHash": "sha256-jQp1wKvbwWdLBASTXkSi/VYmDJ5AbBi1WvcMt9HWJC8=",
+        "lastModified": 1796840808,
+        "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "1d060086d60cb76a40cf37109f979d88a5bd6396",
+        "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
         "type": "github"
       },
       "original": {
@@ -454,16 +454,16 @@
     "ocb": {
       "flake": false,
       "locked": {
-        "lastModified": 1796513464,
-        "narHash": "sha256-vbf9igkyPwjmkA04496RRkIy2fhV8p1hV9KQA/ps1yE=",
+        "lastModified": 1797895833,
+        "narHash": "sha256-+Chpae68A1eB4VH2umufeW19AB511tLx0e7mTMXGwCQ=",
         "owner": "OCA",
         "repo": "OCB",
-        "rev": "f46cf9a28d0b452701212b826ec2dba27be42482",
+        "rev": "9d0f8573132b929b90382ef8c2f3cb5e58fda7c1",
         "type": "github"
       },
       "original": {
         "owner": "OCA",
-        "ref": "18.0",
+        "ref": "19.0",
         "repo": "OCB",
         "type": "github"
       }
