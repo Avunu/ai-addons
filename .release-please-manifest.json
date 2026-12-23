@@ -1,5 +1,6 @@
 {
   "muk_ai_automation_unattended": "1.0.0",
   "muk_ai_cloudflare_gateway": "1.1.0",
+  "muk_ai_decision_cloudflare": "1.0.0",
   "muk_mcp_oauth": "1.0.1"
 }

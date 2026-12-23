@@ -8,6 +8,7 @@ Cloudflare Workers AI as a provider for MuK AI, optionally routed through a name
 | --- | --- | --- |
 | [`muk_ai_automation_unattended`](muk_ai_automation_unattended/README.md) | Lets a MuK AI agent action run with nobody watching: its chats never stop to ask a question or to wait for approval | AGPL-3.0-or-later |
 | [`muk_ai_cloudflare_gateway`](muk_ai_cloudflare_gateway/README.md) | Adds Cloudflare Workers AI as a MuK AI provider, optionally routed through a named Cloudflare AI Gateway for usage tracking, and Cloudflare's Web Search API as a web search backend | AGPL-3.0-or-later |
+| [`muk_ai_decision_cloudflare`](muk_ai_decision_cloudflare/README.md) | Answers MuK AI's decisions with Clef, Cloudflare's decision models, through the Cloudflare provider | AGPL-3.0-or-later |
 
 Each module's README explains why it exists and how it works.
 
