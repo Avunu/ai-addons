@@ -86,6 +86,16 @@
         "muk_ai_cloudflare_gateway/static/description"
       ]
     },
+    "muk_ai_decision_cloudflare": {
+      "component": "muk_ai_decision_cloudflare-18.0",
+      "exclude-paths": [
+        "muk_ai_decision_cloudflare/tests",
+        "muk_ai_decision_cloudflare/readme",
+        "muk_ai_decision_cloudflare/i18n",
+        "muk_ai_decision_cloudflare/i18n_extra",
+        "muk_ai_decision_cloudflare/static/description"
+      ]
+    },
     "muk_mcp_oauth": {
       "component": "muk_mcp_oauth-18.0",
       "exclude-paths": [
