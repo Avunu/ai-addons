@@ -23,9 +23,7 @@ import logging
 import secrets
 import time
 from datetime import timedelta
-from urllib.parse import urlsplit
-
-from werkzeug.urls import url_encode
+from urllib.parse import urlencode, urlsplit
 
 from odoo import fields, http
 from odoo.http import request
@@ -73,7 +71,7 @@ def _request_body(**kw):
 
 def _with_query(uri, params):
     separator = "&" if urlsplit(uri).query else "?"
-    return uri + separator + url_encode({k: v for k, v in params.items() if v})
+    return uri + separator + urlencode({k: v for k, v in params.items() if v})
 
 
 class McpOAuthController(http.Controller):

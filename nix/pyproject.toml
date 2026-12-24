@@ -70,7 +70,7 @@ packages = []
 
 [tool.odoo-nix]
 schema = 1
-profile = "github:Avunu/odoo-standards-profile/v1"
+profile = "github:Avunu/odoo-standards-profile/release"
 
 [tool.odoo-nix.icons]
 src-icon = "assets/icons/ai-addons.png"
@@ -78,3 +78,6 @@ src-icon = "assets/icons/ai-addons.png"
 # muk_ai comes from muk-it/odoo-modules, which has no Python packages, so a whool-packaged addon here can't resolve.
 [tool.odoo-nix.packaging]
 enable = false
+
+[tool.odoo-nix.ports]
+to = ["19.0"]
