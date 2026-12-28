@@ -189,6 +189,9 @@ class McpOAuthController(http.Controller):
         type="http",
         auth="user",
         methods=["GET", "POST"],
+        # The consent page uses web.login_layout, which Website replaces with
+        # website.layout. That layout only renders on a website route.
+        website=True,
         readonly=False,
     )
     def authorize(self, **kw):

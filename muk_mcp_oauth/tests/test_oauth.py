@@ -211,6 +211,17 @@ class TestMcpOAuth(HttpCase):
         self.assertNotIn("oe_login_form", form.group(0))
         self.assertRegex(consent.text, r'name="decision"\s+value="allow"')
 
+    def test_consent_route_is_a_website_route(self):
+        # With Website installed, web.login_layout renders website.layout, which
+        # raises KeyError: 'website' on any other route. Website is not a
+        # dependency, so the other tests only catch that where it is installed.
+        routing = next(
+            rule.endpoint.routing
+            for rule in self.env["ir.http"].routing_map().iter_rules()
+            if rule.rule == "/mcp/oauth/authorize"
+        )
+        self.assertTrue(routing.get("website"))
+
     def test_unknown_client_never_redirects(self):
         self.authenticate("mcp_oauth_user", PASSWORD)
         response = self.url_open(
