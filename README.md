@@ -1,78 +1,90 @@
+<!-- odoo-nix:begin header -->
+
+<div align="center">
+
+<img src="muk_mcp_oauth/static/description/icon.png" width="80" alt="">
+
 # Avunu AI addons
 
-Addons for [MuK's](https://github.com/muk-it/odoo-modules) AI and MCP modules. This branch holds the Odoo 19.0 modules, built and maintained by [Avunu LLC](https://avunu.net) for our own client work and published for anyone to use. The repository sits alongside [OCA/ai](https://github.com/OCA/ai), but its modules build on MuK's rather than on an OCA module.
+OAuth for the MuK MCP endpoint in Odoo
 
-## Modules
+[![CI](https://github.com/Avunu/ai-addons/actions/workflows/ci.yml/badge.svg?branch=19.0)](https://github.com/Avunu/ai-addons/actions/workflows/ci.yml)
+[![License: AGPL-3](https://img.shields.io/badge/license-AGPL--3-blue)](LICENSE)
+[![Odoo 19.0](https://img.shields.io/badge/Odoo-19.0-blue)](https://github.com/odoo/odoo/tree/19.0)
+[![Documentation](https://img.shields.io/badge/docs-docs.avunu.net-blue)](https://docs.avunu.net/ai-addons/)
 
-| Module | What it does | Licence |
-| --- | --- | --- |
-| [`muk_mcp_oauth`](muk_mcp_oauth/README.md) | OAuth 2.1 authorization for the MuK MCP endpoint, so clients that require standard OAuth (Gemini) can connect | AGPL-3.0-or-later |
+</div>
 
-Each module's README explains why it exists and how it works. The other modules of the `18.0` branch (`muk_ai_automation_unattended` and `muk_ai_cloudflare_gateway`) are not ported to 19.0.
+<!-- odoo-nix:end header -->
 
-## Branches
+## Overview
 
-Each Odoo series has its own branch, and pull requests go to the series they are for: `19.0` for these modules, `18.0` for the Odoo 18.0 ones. A release is a tag, `<module>-19.0.x.y.z`, with the module's zip and wheel attached to its GitHub release.
+This repository extends MuK MCP (`muk_mcp`, from [muk-it/odoo-modules](https://github.com/muk-it/odoo-modules)).
 
-## Install
+<!-- odoo-nix:begin addons -->
 
-Requires Odoo 19.0 and a PostgreSQL database. Installing a module pulls in the modules it depends on (see below), and those must be on your `addons_path` first.
+## Addons
 
-With a plain Odoo checkout, clone this repository on its `19.0` branch and add it to the addons path:
+### [MuK MCP OAuth](muk_mcp_oauth/README.md)
+
+`muk_mcp_oauth`
+
+OAuth 2.1 authorization for the MuK MCP endpoint (`/mcp`). Clients that require standard
+OAuth, such as Gemini, can then connect. Bearer keys keep working as before.
+
+<!-- odoo-nix:end addons -->
+
+<!-- odoo-nix:begin installation -->
+
+## Installation
+
+In a project built with [odoo-nix](https://github.com/Avunu/odoo-nix):
 
 ```sh
-git clone --branch 19.0 https://github.com/Avunu/ai-addons.git
-odoo-bin --addons-path=odoo/addons,/path/to/ai-addons,<your other addons paths> \
-  -d <database> -i muk_mcp_oauth --stop-after-init
+odoo module add Avunu/ai-addons 19.0-release
 ```
 
-With [odoo-nix](https://github.com/Avunu/odoo-nix), add the repository from the dev shell. `odoo module add` accepts an `owner/repo` and a branch, adds it as a submodule, and the addons path is regenerated from the folders present (run `direnv reload` afterwards):
+Anywhere else, clone the repository and add it to your `addons_path`:
 
 ```sh
-odoo module add Avunu/ai-addons 19.0
+git clone --branch 19.0-release https://github.com/Avunu/ai-addons.git
 ```
 
-`muk_mcp` is not an OCA module, so add its repository the same way: `odoo module add muk-it/odoo-modules 19.0`.
+Each addon is also a zip and a wheel on the [releases page](https://github.com/Avunu/ai-addons/releases).
 
-## Dependencies
+The addons build on others from [muk-it/odoo-modules](https://github.com/muk-it/odoo-modules). Each addon's `__manifest__.py` lists what it needs.
 
-Each module's `__manifest__.py` is the source of truth. The repository listed is the 19.0 branch.
+<!-- odoo-nix:end installation -->
 
-| Module | Needs from OCA or others | Python packages |
-| --- | --- | --- |
-| `muk_mcp_oauth` | `muk_mcp` ([muk-it/odoo-modules](https://github.com/muk-it/odoo-modules), not OCA) | none |
+<!-- odoo-nix:begin support -->
 
-`muk_mcp` in turn needs `muk_web_utils`, from the same repository.
+## Support
+
+- Documentation: [docs.avunu.net/ai-addons/](https://docs.avunu.net/ai-addons/)
+- Bug reports and questions: [GitHub issues](https://github.com/Avunu/ai-addons/issues)
+- E-mail: <mail@avu.nu>
+
+<!-- odoo-nix:end support -->
+
+<!-- odoo-nix:begin development -->
 
 ## Development
 
-The repository carries its own development environment, built by [odoo-nix](https://github.com/Avunu/odoo-nix) in addons mode. OCB and the repositories these modules depend on are flake inputs pinned in `flake.lock`, and the Python environment is locked in `nix/`. You need Nix with flakes, and optionally direnv.
-
 ```sh
-git clone --branch 19.0 https://github.com/Avunu/ai-addons.git && cd ai-addons
-direnv allow                  # or: nix develop --no-pure-eval
-devenv up                     # PostgreSQL, Odoo and Mailpit
-odoo db provision             # a database with every module here installed
+direnv allow         # or: nix develop --no-pure-eval
+devenv up            # PostgreSQL, Odoo and Mailpit
+odoo db provision    # a database with every addon here installed
 odoo test muk_mcp_oauth
 ```
 
-After `nix flake update`, or when a module gains a `depends` or a Python requirement, run `odoo project relock` and commit `flake.lock` and `nix/`. A new dependency on another repository also needs its input and an `externalSources` entry in `flake.nix`. See odoo-nix's [A repository of addons](https://github.com/Avunu/odoo-nix/blob/main/docs/scaffolding/addons-repository.md).
+Pull requests go to `19.0`. The managed files, checks and release flow are described in the [standards documentation](https://docs.avunu.net/odoo-nix/docs/standards/).
 
-## Tests
+<!-- odoo-nix:end development -->
 
-Odoo runs a module's tests when you install or update it with `--test-enable`. Select a module's tests with a `--test-tags` filter and use a throwaway database:
+<!-- odoo-nix:begin license -->
 
-```sh
-odoo-bin -c odoo.conf -d <testdb> -i muk_mcp_oauth \
-  --test-enable --test-tags /muk_mcp_oauth --stop-after-init
-```
+## License
 
-`odoo-nix gate test` runs every module's tests, as CI does.
+AGPL-3, Copyright (c) Avunu LLC → [LICENSE](LICENSE)
 
-## Licence
-
-Every module is licensed under the [GNU Affero General Public License v3.0 or later](LICENSE), as its `__manifest__.py` also states (`AGPL-3`, Odoo's identifier for version 3).
-
-## Provenance
-
-`muk_mcp_oauth` was written for 18.0 in this repository and ported to 19.0.
+<!-- odoo-nix:end license -->
