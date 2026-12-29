@@ -30,20 +30,29 @@ OAuth, such as Gemini, can then connect. Bearer keys keep working as before.
 
 ## Branches
 
-Each Odoo series has its own branch, and pull requests go to the series they are for:
-`19.0` for these modules, `18.0` for the Odoo 18.0 ones. A release is a tag,
-`<module>-19.0.x.y.z`, with the module's zip and wheel attached to its GitHub release.
+Each maintained Odoo series has its own branch (`18.0`, `19.0`), and pull requests go to
+the series they are for. This branch targets Odoo 19.0, the series named in
+`.odoo-series`. `19.0-release` moves only when a release is made, and is the branch to
+install or pin. A release is a tag, `<module>-19.0.x.y.z`, with the module's zip and
+wheel attached to its GitHub release.
+
+Work starts on `18.0`. Once a feature or fix is merged there, CI carries it to `19.0` as
+a pull request of its own, which merges by itself when it applies cleanly and the
+series' own gates pass; one with a conflict or a failing check is labelled
+`port-needs-work`. The label `port <branch>` carries a pull request to another series,
+such as a fix made on `19.0` that `18.0` needs, and `no-port` carries it nowhere. Each
+series makes its own releases.
 
 ## Install
 
 Requires Odoo 19.0 and a PostgreSQL database. Installing a module pulls in the modules
 it depends on (see below), and those must be on your `addons_path` first.
 
-With a plain Odoo checkout, clone this repository on its `19.0` branch and add it to the
-addons path:
+With a plain Odoo checkout, clone this repository on its `19.0-release` branch and add
+it to the addons path:
 
 ```sh
-git clone --branch 19.0 https://github.com/Avunu/ai-addons.git
+git clone --branch 19.0-release https://github.com/Avunu/ai-addons.git
 odoo-bin --addons-path=odoo/addons,/path/to/ai-addons,<your other addons paths> \
   -d <database> -i muk_mcp_oauth --stop-after-init
 ```
@@ -54,7 +63,7 @@ and the addons path is regenerated from the folders present (run `direnv reload`
 afterwards):
 
 ```sh
-odoo module add Avunu/ai-addons 19.0
+odoo module add Avunu/ai-addons 19.0-release
 ```
 
 `muk_mcp` is not an OCA module, so add its repository the same way:
