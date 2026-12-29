@@ -9,15 +9,24 @@ branch holds the Odoo 19.0 modules, built and maintained by
 The repository sits alongside [OCA/ai](https://github.com/OCA/ai), but its modules build
 on MuK's rather than on an OCA module.
 
-## Modules
+The repository's other addons are on the `18.0` branch only.
 
-| Module                              | What it does                                                                                                  | Licence           |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------- |
-| [`muk_mcp_oauth`](muk_mcp_oauth.md) | OAuth 2.1 authorization for the MuK MCP endpoint, so clients that require standard OAuth (Gemini) can connect | AGPL-3.0-or-later |
+<!-- odoo-nix:begin addons -->
 
-Each module's README explains why it exists and how it works. The other modules of the
-`18.0` branch (`muk_ai_automation_unattended` and `muk_ai_cloudflare_gateway`) are not
-ported to 19.0.
+<!-- prettier-ignore-start -->
+
+## Addons
+
+### [MuK MCP OAuth](muk_mcp_oauth.md)
+
+`muk_mcp_oauth`
+
+OAuth 2.1 authorization for the MuK MCP endpoint (`/mcp`). Clients that require standard
+OAuth, such as Gemini, can then connect. Bearer keys keep working as before.
+
+<!-- prettier-ignore-end -->
+
+<!-- odoo-nix:end addons -->
 
 ## Branches
 
