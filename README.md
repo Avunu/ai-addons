@@ -21,6 +21,12 @@ Cloudflare models, unattended agents and OAuth for MuK AI in Odoo
 
 These addons extend MuK AI (`muk_ai`, from [muk-it/odoo-modules](https://github.com/muk-it/odoo-modules)). They run its chats and decisions on Cloudflare Workers AI, let agent actions work unattended, and open its MCP endpoint to clients that need standard OAuth.
 
+MuK's repository is not part of OCA, so a project adds it too:
+
+```sh
+odoo module add muk-it/odoo-modules 18.0
+```
+
 <!-- odoo-nix:begin addons -->
 
 ## Addons
