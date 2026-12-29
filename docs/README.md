@@ -13,13 +13,47 @@ builds on MuK AI (`muk_ai`, from the third-party
 [muk-it/odoo-modules](https://github.com/muk-it/odoo-modules)) rather than on an OCA
 module.
 
-## Modules
+<!-- odoo-nix:begin addons -->
 
-| Module                                                      | What it does                                                                                                                | Licence           |
-| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------- |
-| [`muk_ai_cloudflare_gateway`](muk_ai_cloudflare_gateway.md) | Adds Cloudflare Workers AI as a MuK AI provider, optionally routed through a named Cloudflare AI Gateway for usage tracking | AGPL-3.0-or-later |
+<!-- prettier-ignore-start -->
 
-Each module's README explains why it exists and how it works.
+## Addons
+
+### [MuK AI - Unattended Agent Actions](muk_ai_automation_unattended.md)
+
+`muk_ai_automation_unattended`
+
+Adds **Unattended** to MuK AI's _Run AI Agent_ server actions. A chat such an action
+starts never stops to ask a question and never waits for a write to be approved.
+
+### [MuK AI - Cloudflare AI Gateway Provider](muk_ai_cloudflare_gateway.md)
+
+`muk_ai_cloudflare_gateway`
+
+Adds Cloudflare Workers AI as a selectable provider in **MuK AI > Configuration >
+Providers**, optionally routed through a Cloudflare AI Gateway so usage is
+tracked/billed under a named gateway.
+
+### [MuK AI - Cloudflare Decision Models](muk_ai_decision_cloudflare.md)
+
+`muk_ai_decision_cloudflare`
+
+Lets MuK AI's decisions (`muk_ai_decision`) be answered by
+[Clef](https://developers.cloudflare.com/workers-ai/models/clef-2/), Cloudflare's
+decision models on Workers AI, through the Cloudflare provider of
+`muk_ai_cloudflare_gateway`: one account, token and gateway for chats, web search and
+decisions.
+
+### [MuK MCP OAuth](muk_mcp_oauth.md)
+
+`muk_mcp_oauth`
+
+OAuth 2.1 authorization for the MuK MCP endpoint (`/mcp`). Clients that require standard
+OAuth, such as Gemini, can then connect. Bearer keys keep working as before.
+
+<!-- prettier-ignore-end -->
+
+<!-- odoo-nix:end addons -->
 
 ## Branches
 
