@@ -82,3 +82,7 @@ enable = false
 
 [tool.odoo-nix.ports]
 to = ["19.0"]
+
+[tool.odoo-nix.readme]
+title = "Avunu AI addons"
+tagline = "Cloudflare models, unattended agents and OAuth for MuK AI in Odoo"
