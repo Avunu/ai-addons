@@ -79,3 +79,7 @@ src-icon = "assets/icons/ai-addons.png"
 # muk_ai comes from muk-it/odoo-modules, which has no Python packages, so a whool-packaged addon here can't resolve.
 [tool.odoo-nix.packaging]
 enable = false
+
+[tool.odoo-nix.readme]
+title = "Avunu AI addons"
+tagline = "OAuth for the MuK MCP endpoint in Odoo"
