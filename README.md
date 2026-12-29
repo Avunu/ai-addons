@@ -21,6 +21,12 @@ OAuth for the MuK MCP endpoint in Odoo
 
 This repository extends MuK MCP (`muk_mcp`, from [muk-it/odoo-modules](https://github.com/muk-it/odoo-modules)).
 
+MuK's repository is not part of OCA, so a project adds it too:
+
+```sh
+odoo module add muk-it/odoo-modules 19.0
+```
+
 <!-- odoo-nix:begin addons -->
 
 ## Addons
