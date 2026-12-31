@@ -66,6 +66,16 @@
     }
   ],
   "packages": {
+    "muk_ai_automation_unattended": {
+      "component": "muk_ai_automation_unattended-19.0",
+      "exclude-paths": [
+        "muk_ai_automation_unattended/tests",
+        "muk_ai_automation_unattended/readme",
+        "muk_ai_automation_unattended/i18n",
+        "muk_ai_automation_unattended/i18n_extra",
+        "muk_ai_automation_unattended/static/description"
+      ]
+    },
     "muk_mcp_oauth": {
       "component": "muk_mcp_oauth-19.0",
       "exclude-paths": [
