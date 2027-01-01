@@ -84,6 +84,21 @@ class TestCloudflareProvider(TransactionCase):
             "https://my-resource.openai.azure.com/openai/v1",
         )
 
+    def test_renaming_away_from_cloudflare_drops_the_cloudflare_url(self):
+        # A provider renamed away from cloudflare must not keep sending its
+        # requests to the Cloudflare endpoint derived from its account.
+        provider = self.env["muk_ai.provider"].create(
+            {
+                "name": "cloudflare",
+                "code": "renamed",
+                "cloudflare_account_id": "acct123",
+                "cloudflare_api_token": "workers-ai-token",
+            }
+        )
+        self.assertTrue(provider.api_url.startswith("https://api.cloudflare.com/"))
+        provider.write({"name": "openai"})
+        self.assertFalse(provider.api_url)
+
     def test_list_models_requires_account_id(self):
         self.provider.cloudflare_account_id = False
         with self.assertRaises(UserError):
@@ -257,6 +272,8 @@ class TestCloudflareProvider(TransactionCase):
                 ]
             )
             self.assertEqual(len(created), 1)
+            # The user prices the model by hand after the first fetch.
+            created.write({"input_rate": 0.5, "output_rate": 1.5, "notes": "mine"})
 
             updated_vals = dict(model_vals, context_window=200000)
             with patch.object(
@@ -268,6 +285,11 @@ class TestCloudflareProvider(TransactionCase):
 
             self.assertEqual(len(created), 1)
             self.assertEqual(created.context_window, 200000)
+            # A re-fetch refreshes what Cloudflare reports, and keeps the
+            # pricing and notes the user entered.
+            self.assertEqual(created.input_rate, 0.5)
+            self.assertEqual(created.output_rate, 1.5)
+            self.assertEqual(created.notes, "mine")
 
 
 @tagged("post_install", "-at_install")

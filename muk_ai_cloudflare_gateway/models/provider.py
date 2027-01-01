@@ -2,6 +2,18 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 from odoo import api, fields, models
 
+CLOUDFLARE_ACCOUNT_URL = "https://api.cloudflare.com/client/v4/accounts/"
+# What Cloudflare's catalog cannot supply: a re-fetch must not reset these
+# once a user has entered them.
+PRICING_FIELDS = ("input_rate", "output_rate", "notes")
+
+
+def _is_cloudflare_account_url(url) -> bool:
+    """Whether a URL is the one this module derives from a Cloudflare account."""
+    return (
+        bool(url) and url.startswith(CLOUDFLARE_ACCOUNT_URL) and url.endswith("/ai/v1")
+    )
+
 
 class AIProvider(models.Model):
     _inherit = "muk_ai.provider"
@@ -32,15 +44,20 @@ class AIProvider(models.Model):
         for record in self:
             if record.name == "cloudflare":
                 record.api_url = (
-                    "https://api.cloudflare.com/client/v4/accounts/"
-                    f"{record.cloudflare_account_id}/ai/v1"
+                    f"{CLOUDFLARE_ACCOUNT_URL}{record.cloudflare_account_id}/ai/v1"
                     if record.cloudflare_account_id
                     else False
                 )
             else:
-                # Not this provider: leave whatever value it already has
-                # (or was just given in the same create/write) alone.
-                record.api_url = record.api_url
+                # Not this provider: keep whatever value it has (or was just
+                # given in the same create/write), except a URL derived from a
+                # Cloudflare account. A provider renamed away from cloudflare
+                # must not keep calling the Cloudflare endpoint.
+                record.api_url = (
+                    False
+                    if _is_cloudflare_account_url(record.api_url)
+                    else record.api_url
+                )
 
     cloudflare_gateway_id = fields.Char(
         string="Gateway ID",
@@ -63,7 +80,8 @@ class AIProvider(models.Model):
         """Populate this provider's model catalog from Cloudflare's own
         list of models available to the configured account, creating or
         updating muk_ai.model records. Pricing always needs a manual
-        pass afterwards - see CloudflareProvider.list_models().
+        pass afterwards - see CloudflareProvider.list_models(). Updating
+        keeps the pricing and notes already entered on a model.
         """
         self.ensure_one()
         model_vals_list = self._get_client().list_models()
@@ -78,7 +96,9 @@ class AIProvider(models.Model):
                 limit=1,
             )
             if existing:
-                existing.write(model_vals)
+                existing.write(
+                    {k: v for k, v in model_vals.items() if k not in PRICING_FIELDS}
+                )
                 updated += 1
             else:
                 model_env.create({**model_vals, "provider_id": self.id})
