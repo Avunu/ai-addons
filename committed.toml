@@ -22,6 +22,7 @@ allowed_scopes = [
   "docs",
   "main",
   "muk_ai_cloudflare_gateway",
+  "muk_ai_decision_cloudflare",
   "muk_mcp_oauth",
   "release",
   "tests",
