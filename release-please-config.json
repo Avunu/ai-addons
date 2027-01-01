@@ -66,6 +66,16 @@
     }
   ],
   "packages": {
+    "muk_ai_cloudflare_gateway": {
+      "component": "muk_ai_cloudflare_gateway-19.0",
+      "exclude-paths": [
+        "muk_ai_cloudflare_gateway/tests",
+        "muk_ai_cloudflare_gateway/readme",
+        "muk_ai_cloudflare_gateway/i18n",
+        "muk_ai_cloudflare_gateway/i18n_extra",
+        "muk_ai_cloudflare_gateway/static/description"
+      ]
+    },
     "muk_mcp_oauth": {
       "component": "muk_mcp_oauth-19.0",
       "exclude-paths": [
